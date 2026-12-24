@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f2f4f6">
+<title>내 연차</title>
+<style>
+:root { --bg: #f2f4f6; --surface: #fff; --fill: #f2f4f6; --fill-2: #f9fafb; --text: #191f28; --sub: #4e5968; --muted: #8b95a1;
+  --accent: #3182f6; --accent-soft: #e8f3ff; --accent-press: #1b64da; --plan: #7048e8; --plan-soft: #f1edff; --plan-bar: #a592f5;
+  --warn: #c76400; --warn-soft: #fff3e0; --bad: #e5384a; --bad-soft: #ffeef0; --ok: #028a56; --ok-soft: #e5f8ef; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -.01em; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+main { max-width: 480px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-direction: column; gap: 12px; }
+h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -.03em; }
+h2 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+h2 span { color: var(--muted); font-weight: 600; font-size: 13px; }
+.top { padding: 0 4px; margin-bottom: 4px; }
+.muted { color: var(--muted); font-size: 13px; }
+.card { background: var(--surface); border-radius: 22px; padding: 22px; }
+.msg b { font-size: 19px; display: block; margin-bottom: 6px; }
+.msg p { margin: 0; color: var(--sub); }
+.hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.hero > span { font-weight: 600; color: var(--sub); padding-bottom: 4px; }
+.hero strong { font-size: 56px; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+.hero strong em { font-style: normal; font-size: 24px; margin-left: 3px; }
+.hero.zero strong { color: #b0b8c1; }
+.hero.neg strong { color: var(--bad); }
+.gauge { display: flex; height: 10px; border-radius: 5px; background: var(--fill); overflow: hidden; margin: 16px 0 12px; }
+.gauge i { display: block; height: 100%; background: var(--accent); }
+.gauge i.plan { background: var(--plan-bar); }
+.gauge.neg i { background: var(--bad); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { background: var(--fill-2); border-radius: 14px; padding: 10px 12px; }
+.stats span { display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+.stats b { font-size: 22px; font-weight: 800; }
+.stats .p b { color: var(--plan); }
+.hint { font-size: 13px; color: var(--sub); margin-top: 12px; background: var(--fill-2); border-radius: 12px; padding: 10px 12px; }
+.hint.warn { color: var(--bad); background: var(--bad-soft); }
+.dday { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--fill); color: var(--sub); white-space: nowrap; }
+.dday.soon { background: var(--warn-soft); color: var(--warn); }
+.months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
+.months div { background: var(--fill-2); border-radius: 10px; text-align: center; padding: 6px 2px; }
+.months div.has { background: var(--accent-soft); color: var(--accent-press); }
+.months div.now { box-shadow: inset 0 0 0 1.5px var(--text); }
+.months i { display: block; font-style: normal; font-size: 11px; color: var(--muted); }
+.months div.has i { color: var(--accent-press); }
+.months div.empty b { color: #d1d6db; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 0; border-bottom: 1px solid var(--fill); font-weight: 600; }
+li:last-child { border-bottom: 0; }
+.tag { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 8px; background: var(--fill); color: var(--sub); white-space: nowrap; }
+.tag.plan { background: var(--plan-soft); color: var(--plan); }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.wait { background: var(--warn-soft); color: var(--warn); }
+.coupon { display: flex; align-items: center; gap: 12px; }
+.coupon .ico { font-size: 24px; line-height: 1; }
+.coupon .txt { flex: 1; min-width: 0; }
+.coupon b { display: block; }
+footer { color: var(--muted); font-size: 12px; text-align: center; padding: 8px 12px; }
+</style>
+</head>
+<body>
+<main id="app"><div class="card msg"><b>불러오는 중</b><p>잠시만 기다려 주세요.</p></div></main>
+<noscript><p style="padding:24px">이 페이지는 자바스크립트가 필요합니다.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
